@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok Trend Radar</title>
+<style>
+.viz-root{color-scheme:light;--surface-0:#f6f5f1;--surface-1:#ffffff;--border:#e3e1da;--grid:#ecebe6;--text-primary:#191919;--text-secondary:#666666;--accent:#0b7f86;--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-0:#111111;--surface-1:#191919;--border:#2e2e2e;--grid:#262626;--text-primary:#efefef;--text-secondary:#9c9c9c;--accent:#25f4ee;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-0:#111111;--surface-1:#191919;--border:#2e2e2e;--grid:#262626;--text-primary:#efefef;--text-secondary:#9c9c9c;--accent:#25f4ee;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;}
+*{box-sizing:border-box}
+body{margin:0}
+.viz-root{background:var(--surface-0);color:var(--text-primary);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;padding:20px;min-height:100vh}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:15px;margin:28px 0 10px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-secondary)}
+.meta{color:var(--text-secondary)}
+.badge{display:inline-block;border:1px solid var(--border);padding:1px 8px;font-size:12px;margin-left:6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--surface-1);border:1px solid var(--border);padding:14px 16px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--grid)}
+th{font-weight:600;color:var(--text-secondary);font-size:12px}
+td.num,th.num{text-align:right}
+.up{font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--text-primary);padding:1px 8px;font-size:12px;font-weight:700;letter-spacing:.03em}
+.pick h3{margin:0;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.why{margin:6px 0 10px;color:var(--text-secondary)}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);padding:6px 8px;font-size:12px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.12);display:none}
+.seg{display:flex;gap:2px;height:8px;margin:8px 0 4px}
+.seg span{display:block;height:100%;border-radius:4px}
+.seglab{display:flex;gap:12px;font-size:12px;color:var(--text-secondary);flex-wrap:wrap}
+.seglab i{display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:4px;vertical-align:middle}
+.links a{color:var(--accent);margin-right:10px;font-size:13px}
+.brief .field{margin:4px 0}.brief .k{color:var(--text-secondary);font-size:12px;display:block}
+details{margin-top:8px}summary{cursor:pointer;color:var(--text-secondary);font-size:12px}
+.caveats{color:var(--text-secondary);font-size:13px}
+</style>
+</head>
+<body>
+<div class="viz-root"><div class="wrap" id="app"></div></div>
+
+<!-- Replace this JSON with real results. Keep the same shape. -->
+<script id="data" type="application/json">{"meta": {"category": "Beauty & personal care", "country": "US", "window": "Last 7 days", "asOf": "2026-12-10", "sample": true}, "top": [{"rank": 1, "name": "hair", "change": "1", "views": 525872726, "posts": 82732}, {"rank": 2, "name": "skincare", "change": "-1", "views": 455408068, "posts": 128241}, {"rank": 3, "name": "beauty", "change": "0", "views": 327609206, "posts": 84812}, {"rank": 4, "name": "adventcalendar", "change": "14", "views": 248420989, "posts": 89135}, {"rank": 5, "name": "hairstyle", "change": "0", "views": 303902703, "posts": 32905}, {"rank": 6, "name": "curlyhair", "change": "-2", "views": 265786389, "posts": 43878}, {"rank": 7, "name": "nails", "change": "-1", "views": 233763673, "posts": 45845}, {"rank": 8, "name": "nailinspo", "change": "3", "views": 212027730, "posts": 35449}, {"rank": 9, "name": "perfume", "change": "-2", "views": 191670004, "posts": 49671}, {"rank": 10, "name": "fragrance", "change": "-2", "views": 204773869, "posts": 34546}], "risers": [{"rank": 55, "name": "esthetician", "change": "32", "views": 42273134, "posts": 13544}, {"rank": 21, "name": "christmasnails", "change": "30", "views": 97077053, "posts": 35856}, {"rank": 72, "name": "haircolor", "change": "20", "views": 35244502, "posts": 4999}, {"rank": 78, "name": "bald", "change": "18", "views": 39574468, "posts": 2051}, {"rank": 82, "name": "mensfragrance", "change": "18", "views": 33210157, "posts": 5814}], "picks": [{"name": "christmasnails", "label": "RISING", "why": "Daily views up about 4x in 30 days; daily rank 2,495 \u2192 282.", "rank": 21, "change": "30", "views": 97077053, "status": "ONLINE", "ages": {"18-24": 0.3079, "25-34": 0.3526, "35+": 0.3395}, "history": [{"date": "2026-11-08", "views": 4375415, "rank": 2495}, {"date": "2026-11-09", "views": 3354237, "rank": 2469}, {"date": "2026-11-10", "views": 4033086, "rank": 2112}, {"date": "2026-11-11", "views": 3995029, "rank": 2362}, {"date": "2026-11-12", "views": 4074166, "rank": 2096}, {"date": "2026-11-13", "views": 4011175, "rank": 2106}, {"date": "2026-11-14", "views": 6001479, "rank": 1789}, {"date": "2026-11-15", "views": 5501551, "rank": 1928}, {"date": "2026-11-16", "views": 5032680, "rank": 1454}, {"date": "2026-11-17", "views": 5398232, "rank": 1465}, {"date": "2026-11-18", "views": 5550672, "rank": 1075}, {"date": "2026-11-19", "views": 4989404, "rank": 1015}, {"date": "2026-11-20", "views": 6137588, "rank": 817}, {"date": "2026-11-21", "views": 6549786, "rank": 1038}, {"date": "2026-11-22", "views": 6941387, "rank": 1158}, {"date": "2026-11-23", "views": 5799789, "rank": 1197}, {"date": "2026-11-24", "views": 6458208, "rank": 1315}, {"date": "2026-11-25", "views": 7169687, "rank": 1228}, {"date": "2026-11-26", "views": 7168457, "rank": 1313}, {"date": "2026-11-27", "views": 7908242, "rank": 1246}, {"date": "2026-11-28", "views": 10455474, "rank": 892}, {"date": "2026-11-29", "views": 8947231, "rank": 1002}, {"date": "2026-11-30", "views": 9338359, "rank": 713}, {"date": "2026-12-01", "views": 10361922, "rank": 527}, {"date": "2026-12-02", "views": 11603395, "rank": 418}, {"date": "2026-12-03", "views": 12139471, "rank": 327}, {"date": "2026-12-04", "views": 14624933, "rank": 282}, {"date": "2026-12-05", "views": 15790549, "rank": 337}, {"date": "2026-12-06", "views": 17377033, "rank": 326}, {"date": "2026-12-07", "views": 15179750, "rank": 345}], "videos": ["https://www.tiktok.com/player/v1/7715940331518233887", "https://www.tiktok.com/player/v1/7715139218468621599", "https://www.tiktok.com/player/v1/7715821701853990177"]}, {"name": "adventcalendar", "label": "SECOND WAVE", "why": "Peaked in early November, dipped to ~16.5M a day, came back from Dec 1.", "rank": 4, "change": "14", "views": 248420989, "status": "ONLINE", "ages": {"18-24": 0.3331, "25-34": 0.3666, "35+": 0.3003}, "history": [{"date": "2026-11-08", "views": 104006268, "rank": 68}, {"date": "2026-11-09", "views": 78054281, "rank": 49}, {"date": "2026-11-10", "views": 67790863, "rank": 64}, {"date": "2026-11-11", "views": 56162103, "rank": 98}, {"date": "2026-11-12", "views": 52470876, "rank": 91}, {"date": "2026-11-13", "views": 44691377, "rank": 120}, {"date": "2026-11-14", "views": 44050295, "rank": 160}, {"date": "2026-11-15", "views": 48726138, "rank": 153}, {"date": "2026-11-16", "views": 36218259, "rank": null}, {"date": "2026-11-17", "views": 46615728, "rank": null}, {"date": "2026-11-18", "views": 38634364, "rank": null}, {"date": "2026-11-19", "views": 32231206, "rank": null}, {"date": "2026-11-20", "views": 26928020, "rank": null}, {"date": "2026-11-21", "views": 26978004, "rank": null}, {"date": "2026-11-22", "views": 24709127, "rank": null}, {"date": "2026-11-23", "views": 24037294, "rank": null}, {"date": "2026-11-24", "views": 25853000, "rank": null}, {"date": "2026-11-25", "views": 20660823, "rank": null}, {"date": "2026-11-26", "views": 16532197, "rank": null}, {"date": "2026-11-27", "views": 17281068, "rank": null}, {"date": "2026-11-28", "views": 19017543, "rank": null}, {"date": "2026-11-29", "views": 19186893, "rank": null}, {"date": "2026-11-30", "views": 18908028, "rank": null}, {"date": "2026-12-01", "views": 30006627, "rank": 123}, {"date": "2026-12-02", "views": 46699338, "rank": 63}, {"date": "2026-12-03", "views": 39662773, "rank": 67}, {"date": "2026-12-04", "views": 37970083, "rank": 82}, {"date": "2026-12-05", "views": 35818222, "rank": 115}, {"date": "2026-12-06", "views": 30854339, "rank": 142}, {"date": "2026-12-07", "views": 27409607, "rank": 144}], "videos": ["https://www.tiktok.com/player/v1/7715605962127609102", "https://www.tiktok.com/player/v1/7715198279851543822", "https://www.tiktok.com/player/v1/7714720603881655565"]}, {"name": "skincare", "label": "EVERGREEN", "why": "Huge and steady at 62\u201389M views a day. Use for always-on content.", "rank": 2, "change": "-1", "views": 455408068, "status": "ONLINE", "ages": {"18-24": 0.3016, "25-34": 0.3212, "35+": 0.3773}, "history": [{"date": "2026-11-08", "views": 69324930, "rank": null}, {"date": "2026-11-09", "views": 68441268, "rank": 40}, {"date": "2026-11-10", "views": 65101570, "rank": 46}, {"date": "2026-11-11", "views": 67964494, "rank": 59}, {"date": "2026-11-12", "views": 70592007, "rank": 45}, {"date": "2026-11-13", "views": 67018039, "rank": 52}, {"date": "2026-11-14", "views": 68620642, "rank": 70}, {"date": "2026-11-15", "views": 72441625, "rank": 73}, {"date": "2026-11-16", "views": 67416273, "rank": 48}, {"date": "2026-11-17", "views": 73585912, "rank": 53}, {"date": "2026-11-18", "views": 69296332, "rank": 43}, {"date": "2026-11-19", "views": 69935466, "rank": 34}, {"date": "2026-11-20", "views": 69207655, "rank": 37}, {"date": "2026-11-21", "views": 70613195, "rank": null}, {"date": "2026-11-22", "views": 74698239, "rank": null}, {"date": "2026-11-23", "views": 69388796, "rank": 67}, {"date": "2026-11-24", "views": 74942122, "rank": 77}, {"date": "2026-11-25", "views": 75801868, "rank": 83}, {"date": "2026-11-26", "views": 73829753, "rank": null}, {"date": "2026-11-27", "views": 84170502, "rank": 81}, {"date": "2026-11-28", "views": 88721712, "rank": 64}, {"date": "2026-11-29", "views": 88812693, "rank": 61}, {"date": "2026-11-30", "views": 84737426, "rank": 49}, {"date": "2026-12-01", "views": 67952321, "rank": 45}, {"date": "2026-12-02", "views": 63414707, "rank": null}, {"date": "2026-12-03", "views": 67469738, "rank": 41}, {"date": "2026-12-04", "views": 64030979, "rank": 44}, {"date": "2026-12-05", "views": 62307425, "rank": null}, {"date": "2026-12-06", "views": 65051646, "rank": null}, {"date": "2026-12-07", "views": 65181252, "rank": null}], "videos": ["https://www.tiktok.com/player/v1/7716062108051311902", "https://www.tiktok.com/player/v1/7714840732309146910", "https://www.tiktok.com/player/v1/7714182674927144222"]}], "brief": [{"trend": "#christmasnails", "label": "RISING", "why_now": "Rank up 30 this week; daily views 4.4M \u2192 17.4M since Nov 8.", "who": "Even split: 31% 18\u201324, 35% 25\u201334, 34% 35+.", "hook": "Christmas nails you can do in 10 minutes.", "caption": "#christmasnails #nailinspo #diynails #nails"}, {"trend": "#adventcalendar", "label": "SECOND WAVE", "why_now": "Up 14 to #4; came back Dec 1 after a November peak.", "who": "Skews 25\u201334 (37%).", "hook": "Day 10 of my nail advent calendar.", "caption": "#adventcalendar #christmasnails #nailart"}, {"trend": "#skincare", "label": "EVERGREEN", "why_now": "Steady ~65M views a day for 30 days.", "who": "Largest 35+ share of the three (38%).", "hook": "The 2-minute routine I do before every set.", "caption": "#skincare #skincaretips #skincareover40"}], "caveats": ["Video lists are links only; watch them for hooks, formats and sounds.", "Trend data changes daily."]}</script>
+
+<script>
+(function(){
+const D=JSON.parse(document.getElementById('data').textContent);
+const fmt=n=>n==null?'–':n>=1e9?(n/1e9).toFixed(1)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':String(n);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const chg=c=>c==='NEW'?'<span class="up">NEW</span>':(+c>0?'<span class="up">▲ '+c+'</span>':(+c<0?'▼ '+Math.abs(c):'–'));
+const icon={'RISING':'↗','STEP UP':'⤴','SECOND WAVE':'↻','FADING':'↘','EVERGREEN':'→'};
+const m=D.meta;
+let h=`<h1>TikTok Trend Radar</h1><div class="meta">${esc(m.category)} · ${esc(m.country)} · ${esc(m.window)} · as of ${esc(m.asOf)}${m.sample?'<span class="badge">sample data</span>':''}</div>`;
+const tbl=(rows,title)=>`<div class="card"><table><caption style="text-align:left;font-weight:700;padding-bottom:6px">${title}</caption><thead><tr><th>#</th><th>Hashtag</th><th>Change</th><th class="num">Views</th><th class="num">Posts</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.rank}</td><td>#${esc(r.name)}</td><td>${chg(r.change)}</td><td class="num">${fmt(r.views)}</td><td class="num">${fmt(r.posts)}</td></tr>`).join('')}</tbody></table></div>`;
+const T=D.tables||[{title:'Top 10',rows:D.top||[]},{title:'Biggest risers',rows:D.risers||[]}];
+h+=`<h2>What's trending</h2><div class="grid2">${T.map(x=>tbl(x.rows,x.title)).join('')}</div>`;
+h+=`<h2>The picks: 30-day daily views</h2><div class="grid2">`;
+D.picks.forEach((p,i)=>{
+  const ages=Object.entries(p.ages||{});const cols=['var(--series-1)','var(--series-2)','var(--series-3)'];
+  h+=`<div class="card pick"><h3>#${esc(p.name)}<span class="chip">${icon[p.label]||''} ${esc(p.label)}</span></h3>
+  <div class="why">${esc(p.why)}</div>
+  <div class="chart" id="c${i}"><div class="tip"></div></div>
+  <div style="margin-top:10px;font-size:12px;font-weight:600">Who watches${p.status?(p.status==='ONLINE'?' · Targetable':' · Not targetable'):''}</div>${ages.length?'':'<div class="seglab">No age data</div>'}
+  <div class="seg">${ages.map(([k,v],j)=>`<span style="width:${v*100}%;background:${cols[j]}"></span>`).join('')}</div>
+  <div class="seglab">${ages.map(([k,v],j)=>`<span><i style="background:${cols[j]}"></i>${k} ${Math.round(v*100)}%</span>`).join('')}</div>
+  ${(p.videos||[]).length?'<div style="margin-top:10px;font-size:12px;font-weight:600">Top videos to watch</div>':''}
+  <div class="links">${(p.videos||[]).map((u,j)=>`<a href="${esc(u)}" target="_blank" rel="noopener">Video ${j+1}</a>`).join('')}</div>
+  <details><summary>Table view</summary><table><thead><tr><th>Date</th><th class="num">Daily views</th><th class="num">Daily rank</th></tr></thead><tbody>${p.history.map(d=>`<tr><td>${d.date}</td><td class="num">${fmt(d.views)}</td><td class="num">${d.rank??'–'}</td></tr>`).join('')}</tbody></table></details>
+  </div>`;
+});
+h+=`</div><h2>Creative brief</h2><div class="grid2">`;
+D.brief.forEach((b,i)=>{h+=`<div class="card brief"><h3 style="margin:0 0 6px;font-size:16px">${i+1}. ${esc(b.trend)} <span class="chip">${icon[b.label]||''} ${esc(b.label)}</span></h3>
+ ${[['Why now',b.why_now],['Who\'s watching',b.who],['Hook idea',b.hook],['Caption',b.caption]].map(([k,v])=>`<div class="field"><span class="k">${k}</span>${esc(v)}</div>`).join('')}</div>`});
+h+=`</div><h2>Keep in mind</h2><ul class="caveats">${D.caveats.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`;
+document.getElementById('app').innerHTML=h;
+
+D.picks.forEach((p,i)=>{
+  const box=document.getElementById('c'+i),tip=box.querySelector('.tip');
+  const W=460,H=180,L=50,R=10,T=10,B=24,pts=p.history;
+  const max=Math.max(...pts.map(d=>d.views))*1.08;
+  const x=k=>L+(W-L-R)*k/(pts.length-1),y=v=>T+(H-T-B)*(1-v/max);
+  const ticks=[0,max/2,max].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="13" fill="var(--text-secondary)">${fmt(v)}</text>`).join('');
+  const path=pts.map((d,k)=>(k?'L':'M')+x(k).toFixed(1)+','+y(d.views).toFixed(1)).join('');
+  const last=pts.length-1;
+  box.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily views for #${esc(p.name)}, ${pts[0].date} to ${pts[last].date}">
+   ${ticks}
+   <text x="${L}" y="${H-6}" font-size="13" fill="var(--text-secondary)">${pts[0].date.slice(5)}</text>
+   <text x="${W-R}" y="${H-6}" font-size="13" text-anchor="end" fill="var(--text-secondary)">${pts[last].date.slice(5)}</text>
+   <path d="${path}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="${x(last)}" cy="${y(pts[last].views)}" r="4" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/>
+   <line class="xh" y1="${T}" y2="${H-B}" stroke="var(--text-secondary)" stroke-dasharray="3 3" visibility="hidden"/>
+   <circle class="dot" r="4" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2" visibility="hidden"/>
+   <rect x="${L}" y="0" width="${W-L-R}" height="${H}" fill="transparent"/></svg>`);
+  const svg=box.querySelector('svg'),xh=svg.querySelector('.xh'),dot=svg.querySelector('.dot');
+  svg.addEventListener('pointermove',e=>{
+    const r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)*W/r.width;
+    const k=Math.max(0,Math.min(last,Math.round((sx-L)/(W-L-R)*last))),d=pts[k];
+    xh.setAttribute('x1',x(k));xh.setAttribute('x2',x(k));xh.setAttribute('visibility','visible');
+    dot.setAttribute('cx',x(k));dot.setAttribute('cy',y(d.views));dot.setAttribute('visibility','visible');
+    tip.innerHTML=`<b>${d.date}</b><br>${fmt(d.views)} views${d.rank?' · rank '+d.rank:''}`;tip.style.display='block';
+    const px=x(k)*r.width/W;tip.style.left=Math.min(px+10,r.width-tip.offsetWidth)+'px';tip.style.top='4px';
+  });
+  svg.addEventListener('pointerleave',()=>{xh.setAttribute('visibility','hidden');dot.setAttribute('visibility','hidden');tip.style.display='none'});
+});
+})();
+</script>
+</body>
+</html>

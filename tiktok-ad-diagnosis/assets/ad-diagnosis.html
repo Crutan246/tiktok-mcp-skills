@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok Ad Diagnosis</title>
+<style>
+.viz-root{color-scheme:light;--surface-0:#f6f5f1;--surface-1:#ffffff;--border:#e3e1da;--grid:#ecebe6;--text-primary:#191919;--text-secondary:#666666;--accent:#0b7f86;--bad:#f47230;--good:#257de0;--ok:#00b894;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-0:#111111;--surface-1:#191919;--border:#2e2e2e;--grid:#262626;--text-primary:#efefef;--text-secondary:#9c9c9c;--accent:#25f4ee;--bad:#e76624;--good:#338ced;--ok:#00a888;}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-0:#111111;--surface-1:#191919;--border:#2e2e2e;--grid:#262626;--text-primary:#efefef;--text-secondary:#9c9c9c;--accent:#25f4ee;--bad:#e76624;--good:#338ced;--ok:#00a888;}
+*{box-sizing:border-box}body{margin:0}
+.viz-root{background:var(--surface-0);color:var(--text-primary);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;padding:20px;min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}.meta{color:var(--text-secondary)}
+h2{font-size:13px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary)}
+.card{background:var(--surface-1);border:1px solid var(--border);padding:16px 18px;margin-top:14px}
+.step{display:inline-block;font-size:11px;font-weight:700;border:1.5px solid var(--text-primary);padding:0 6px;margin-right:6px;letter-spacing:.04em}
+.big{font-size:30px;font-weight:800;line-height:1.1;margin:4px 0 8px}
+.big em{font-style:normal;color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--grid)}
+th{font-weight:600;color:var(--text-secondary);font-size:12px}td.num,th.num{text-align:right}
+tr.flag td{font-weight:700}
+.bar{height:10px;border-radius:5px;display:inline-block;vertical-align:middle}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--text-secondary);margin-bottom:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.metric .lab{font-size:12px;color:var(--text-secondary)}
+.metric .row{display:flex;align-items:center;gap:8px;margin:5px 0}
+.metric .row span.n{width:56px;font-weight:700;font-variant-numeric:tabular-nums}
+.metric .row span.who{width:112px;white-space:nowrap;font-size:12px;color:var(--text-secondary)}
+.checks li{margin:6px 0;list-style:none}.checks{padding:0;margin:0}
+.checks b{display:inline-block;width:92px;font-size:12px;letter-spacing:.03em}
+.fix{border-left:4px solid var(--bad);padding:6px 12px;margin-top:12px;font-weight:600}
+.foot{font-size:12px;color:var(--text-secondary);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="viz-root"><div class="wrap" id="app"></div></div>
+<!-- The agent replaces this JSON with real results (same shape). Keep client names, IDs and spend out if it will be shared. -->
+<script id="data" type="application/json">
+{
+  "title": "Why did the holiday promo get expensive?",
+  "account": "Client A · EU · Nov 10 – Dec 9",
+  "rankLabel": "Cost per sale (cheapest = 1×)",
+  "costLabel": "Cost per sale (always-on average = 1×)",
+  "ranking": [
+    {"name": "Holiday promo (EU)", "cost": 3.9, "ctr": 0.31, "flag": true},
+    {"name": "Always-on B (EU)", "cost": 1.1, "ctr": 0.47},
+    {"name": "Always-on C (EU)", "cost": 1.3, "ctr": 0.46},
+    {"name": "Always-on A (EU)", "cost": 1.0, "ctr": 1.38}
+  ],
+  "headline": "3–4× more per sale than the always-on ads",
+  "daily": {
+    "days": ["Nov 23","Nov 24","Nov 25","Nov 26","Nov 27","Nov 28","Nov 29","Nov 30"],
+    "marker": {"day": "Nov 27", "label": "Black Friday"},
+    "a": {"name": "Holiday promo", "values": [2.3,3.6,3.3,3.4,4.1,3.9,4.3,5.1]},
+    "b": {"name": "Always-on", "values": [0.8,1.0,1.0,0.7,1.1,1.7,0.9,0.9]},
+    "note": "More than doubled in one week"
+  },
+  "compare": [
+    {"label": "Click-through rate", "a": 0.32, "b": 1.4, "unit": "%", "note": "4× fewer clicks"},
+    {"label": "Conversion rate (of clicks)", "a": 4.0, "b": 2.2, "unit": "%", "note": "People who clicked bought"},
+    {"label": "Frequency (per day)", "a": 2.3, "b": 1.5, "unit": "", "note": "Under 3: not fatigue"}
+  ],
+  "checks": [
+    {"status": "CAUSE", "text": "Clicks: about 0.3% all week vs. about 1.4% on the always-on ad"},
+    {"status": "RULED OUT", "text": "Landing page / offer: people who clicked bought more often than on always-on"},
+    {"status": "RULED OUT", "text": "Fatigue: frequency stayed under 3"},
+    {"status": "WATCH", "text": "Holiday auction: the cost to reach people rose on Black Friday weekend"}
+  ],
+  "fix": "Fix the creative: the hook isn't earning the click. Test 3 new openers before adding budget.",
+  "source": "TikTok MCP, read-only: report_integrated_get (campaign, by day)"
+}
+</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function line(d){
+  const W=900,H=300,L=44,R=110,T=24,B=34, n=d.days.length;
+  const max=Math.ceil(Math.max(...d.a.values,...d.b.values)+0.5);
+  const x=i=>L+i*(W-L-R)/(n-1), y=v=>T+(H-T-B)*(1-v/max);
+  let g='';
+  for(let v=0;v<=max;v++){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--text-secondary)">${v}×</text>`;}
+  d.days.forEach((t,i)=>g+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="12" fill="var(--text-secondary)">${esc(t)}</text>`);
+  if(d.marker){const i=d.days.indexOf(d.marker.day); if(i>=0) g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${T-6}" y2="${H-B}" stroke="var(--text-secondary)" stroke-dasharray="4 4"/><text x="${x(i)+6}" y="${T+4}" font-size="12" fill="var(--text-secondary)">${esc(d.marker.label)}</text>`;}
+  const path=(vals,col)=>`<polyline fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" points="${vals.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`+vals.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${col}"><title>${v}×</title></circle>`).join('');
+  g+=path(d.b.values,'var(--good)')+path(d.a.values,'var(--bad)');
+  const la=d.a.values.at(-1), lb=d.b.values.at(-1);
+  g+=`<text x="${x(n-1)+10}" y="${y(la)+4}" font-size="13" font-weight="700" fill="var(--text-primary)">${esc(d.a.name)} ${la}×</text>`;
+  g+=`<text x="${x(n-1)+10}" y="${y(lb)+4}" font-size="13" font-weight="700" fill="var(--text-primary)">${esc(d.b.name)} ${lb}×</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily cost per sale">${g}</svg>`;
+}
+function bars(c){
+  const m=Math.max(c.a,c.b)||1, w=v=>Math.max(4,Math.round(v/m*100));
+  return `<div class="metric"><div class="lab">${esc(c.label)}</div>
+  <div class="row"><span class="who">${esc(D.daily.a.name)}</span><span class="n">${c.a}${c.unit}</span><span class="bar" style="width:${w(c.a)}%;background:var(--bad)"></span></div>
+  <div class="row"><span class="who">${esc(D.daily.b.name)}</span><span class="n">${c.b}${c.unit}</span><span class="bar" style="width:${w(c.b)}%;background:var(--good)"></span></div>
+  <div class="lab"><b>${esc(c.note)}</b></div></div>`;
+}
+const maxCost=Math.max(...D.ranking.map(r=>r.cost));
+document.getElementById('app').innerHTML = `
+<h1>${esc(D.title)}</h1><div class="meta">${esc(D.account)}</div>
+<section class="card" id="rank"><h2><span class="step">1</span>Rank every campaign</h2>
+ <div class="big"><em>${esc(D.headline)}</em></div>
+ <table><thead><tr><th>Campaign</th><th class="num">${esc(D.rankLabel||D.costLabel)}</th><th class="num">Click-through</th></tr></thead><tbody>
+ ${D.ranking.map(r=>`<tr class="${r.flag?'flag':''}"><td>${esc(r.name)}</td><td class="num">${r.cost}× <span class="bar" style="width:${Math.round(r.cost/maxCost*140)}px;background:${r.flag?'var(--bad)':'var(--good)'}"></span></td><td class="num">${r.ctr}%</td></tr>`).join('')}
+ </tbody></table></section>
+<section class="card" id="daily"><h2><span class="step">2</span>Day by day, side by side</h2>
+ <div class="big">${esc(D.daily.note)}</div>
+ <div class="legend"><span><i style="background:var(--bad)"></i>${esc(D.daily.a.name)}</span><span><i style="background:var(--good)"></i>${esc(D.daily.b.name)}</span><span>${esc(D.costLabel)}</span></div>
+ <div class="chart">${line(D.daily)}</div></section>
+<section class="card" id="compare"><h2><span class="step">3</span>Rule things out</h2>
+ <div class="pair">${D.compare.map(bars).join('')}</div></section>
+<section class="card" id="verdict"><h2><span class="step">4</span>Diagnosis</h2>
+ <ul class="checks">${D.checks.map(c=>`<li><b>${esc(c.status)}</b>${esc(c.text)}</li>`).join('')}</ul>
+ <div class="fix">${esc(D.fix)}</div>
+ <div class="foot">${esc(D.source)}</div></section>`;
+</script>
+</body>
+</html>
