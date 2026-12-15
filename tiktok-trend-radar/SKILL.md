@@ -7,8 +7,26 @@ description: Find the TikTok hashtags rising fastest in a category, tell which a
 
 Answer one question: **what in my category is rising right now, and is it worth jumping on?** Uses public trend data from the TikTok MCP. Nothing in the ad account is read or changed.
 
+## Connect the TikTok MCP (one time)
+
+This skill runs on the **TikTok MCP** (TikTok for Business MCP Server), TikTok's own MCP server for TikTok ads. If its tools aren't available in this chat, stop and show the user these steps before doing anything else.
+
+Pick **one** of TikTok's two server URLs:
+
+| URL | What it is |
+|---|---|
+| `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-flat` | **Full (TikTok recommends it for Claude).** Loads all of TikTok's ~400 ads tools when you connect. Best for clients with a large context window. |
+| `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-layer` | **Lightweight.** Loads ~40 core tools first and finds the rest when a request needs them. Use it if your agent has a small context window, or the full one feels slow. |
+
+- **Claude (web or desktop app):** Settings → Connectors → **Add custom connector**. Paste one of the URLs, add it, then sign in with your TikTok for Business account and authorize the ad accounts you want Claude to see.
+- **Claude Code:** run `claude mcp add --transport http tiktok-ads https://business-api.tiktok.com/open_mcp/tt-ads-mcp-flat` (or the `-layer` URL), then run `/mcp` and sign in.
+- **What you need:** a TikTok for Business login with access to at least one TikTok ad account. No developer app or API key.
+- **If Claude seems to be missing tools,** refresh the connector's tool list or switch to the lightweight URL.
+
+Source: TikTok Help Center, "About TikTok for Business MCP Server".
+
 ## Before you start
-- **The TikTok MCP must be connected**, and the user's login must have access to **at least one TikTok ad account**. The trend tools need an advertiser ID to authorize the call, even though the data is public. No ad account means no trend data; say so plainly and stop.
+- **The TikTok MCP must be connected** (see "Connect the TikTok MCP" above), and the user's login must have access to **at least one TikTok ad account**. The trend tools need an advertiser ID to authorize the call, even though the data is public. No ad account means no trend data; say so plainly and stop.
 - **Read-only.** Only call the tools listed below. Never call any `*_create`, `*_update`, `*_status_update` or `*_delete` tool in this skill.
 
 ## Steps

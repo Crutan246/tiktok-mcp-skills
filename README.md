@@ -6,8 +6,26 @@ Every skill here was run on real ad accounts before it was published, and they'r
 
 ## What you need
 - **Claude**, with skills turned on.
-- **The TikTok MCP** connected to Claude.
+- **The TikTok MCP** connected to Claude (steps below).
 - A login with access to **at least one TikTok ad account**.
+
+## Connect the TikTok MCP (one time)
+
+Every skill here runs on the **TikTok MCP** (TikTok for Business MCP Server), TikTok's own MCP server for TikTok ads.
+
+Pick **one** of TikTok's two server URLs:
+
+| URL | What it is |
+|---|---|
+| `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-flat` | **Full (TikTok recommends it for Claude).** Loads all of TikTok's ~400 ads tools when you connect. Best for clients with a large context window. |
+| `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-layer` | **Lightweight.** Loads ~40 core tools first and finds the rest when a request needs them. Use it if your agent has a small context window, or the full one feels slow. |
+
+- **Claude (web or desktop app):** Settings → Connectors → **Add custom connector**. Paste one of the URLs, add it, then sign in with your TikTok for Business account and authorize the ad accounts you want Claude to see.
+- **Claude Code:** run `claude mcp add --transport http tiktok-ads https://business-api.tiktok.com/open_mcp/tt-ads-mcp-flat` (or the `-layer` URL), then run `/mcp` and sign in.
+- **What you need:** a TikTok for Business login with access to at least one TikTok ad account. No developer app or API key.
+- **If Claude seems to be missing tools,** refresh the connector's tool list or switch to the lightweight URL.
+
+Source: TikTok Help Center, "About TikTok for Business MCP Server".
 
 ## Install a skill
 - **Claude (web or desktop app):** download the skill's `.zip` from the table, then upload it in Claude's skills settings.

@@ -7,8 +7,26 @@ description: Find out why a TikTok ad campaign got expensive. Ranks every campai
 
 Answer one question: **why did this campaign get expensive, and what should I fix first?** Reads the ad account through the TikTok MCP. Nothing is changed.
 
+## Connect the TikTok MCP (one time)
+
+This skill runs on the **TikTok MCP** (TikTok for Business MCP Server), TikTok's own MCP server for TikTok ads. If its tools aren't available in this chat, stop and show the user these steps before doing anything else.
+
+Pick **one** of TikTok's two server URLs:
+
+| URL | What it is |
+|---|---|
+| `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-flat` | **Full (TikTok recommends it for Claude).** Loads all of TikTok's ~400 ads tools when you connect. Best for clients with a large context window. |
+| `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-layer` | **Lightweight.** Loads ~40 core tools first and finds the rest when a request needs them. Use it if your agent has a small context window, or the full one feels slow. |
+
+- **Claude (web or desktop app):** Settings → Connectors → **Add custom connector**. Paste one of the URLs, add it, then sign in with your TikTok for Business account and authorize the ad accounts you want Claude to see.
+- **Claude Code:** run `claude mcp add --transport http tiktok-ads https://business-api.tiktok.com/open_mcp/tt-ads-mcp-flat` (or the `-layer` URL), then run `/mcp` and sign in.
+- **What you need:** a TikTok for Business login with access to at least one TikTok ad account. No developer app or API key.
+- **If Claude seems to be missing tools,** refresh the connector's tool list or switch to the lightweight URL.
+
+Source: TikTok Help Center, "About TikTok for Business MCP Server".
+
 ## Before you start
-- **The TikTok MCP must be connected**, with access to the ad account you want to diagnose.
+- **The TikTok MCP must be connected** (see "Connect the TikTok MCP" above), with access to the ad account you want to diagnose.
 - **Read-only.** Only call the tools listed below. Never call any `*_create`, `*_update`, `*_status_update` or `*_delete` tool, or anything that moves money, in this skill. If the user asks you to apply a fix, stop and tell them to do it themselves or confirm each change separately, outside this skill.
 - **Client data.** If the report will be shared, replace client names, IDs and spend with placeholders ("Client A") and show costs as ratios (e.g. 3.9×) unless the user says otherwise.
 

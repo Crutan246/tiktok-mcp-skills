@@ -7,8 +7,26 @@ description: Find out which TikTok ad creatives actually sell, and why. Ranks ad
 
 Answer one question: **which creatives actually sell, and is it the hook, the offer or just the market?** Reads the ad account through the TikTok MCP and watches the videos. Nothing is changed.
 
+## Connect the TikTok MCP (one time)
+
+This skill runs on the **TikTok MCP** (TikTok for Business MCP Server), TikTok's own MCP server for TikTok ads. If its tools aren't available in this chat, stop and show the user these steps before doing anything else.
+
+Pick **one** of TikTok's two server URLs:
+
+| URL | What it is |
+|---|---|
+| `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-flat` | **Full (TikTok recommends it for Claude).** Loads all of TikTok's ~400 ads tools when you connect. Best for clients with a large context window. |
+| `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-layer` | **Lightweight.** Loads ~40 core tools first and finds the rest when a request needs them. Use it if your agent has a small context window, or the full one feels slow. |
+
+- **Claude (web or desktop app):** Settings → Connectors → **Add custom connector**. Paste one of the URLs, add it, then sign in with your TikTok for Business account and authorize the ad accounts you want Claude to see.
+- **Claude Code:** run `claude mcp add --transport http tiktok-ads https://business-api.tiktok.com/open_mcp/tt-ads-mcp-flat` (or the `-layer` URL), then run `/mcp` and sign in.
+- **What you need:** a TikTok for Business login with access to at least one TikTok ad account. No developer app or API key.
+- **If Claude seems to be missing tools,** refresh the connector's tool list or switch to the lightweight URL.
+
+Source: TikTok Help Center, "About TikTok for Business MCP Server".
+
 ## Before you start
-- **The TikTok MCP must be connected**, with access to the ad account.
+- **The TikTok MCP must be connected** (see "Connect the TikTok MCP" above), with access to the ad account.
 - **Read-only.** Only call the tools listed below. Never call any `*_create`, `*_update`, `*_status_update` or `*_delete` tool, or anything that moves money.
 - **You need a shell** to download and transcribe videos (curl, ffmpeg, and a speech-to-text model such as faster-whisper). Without one, skip step 5 and say the hook/offer verdict is based on numbers only.
 - **Client data.** If anything will be shared, replace client, brand, product and creator names with placeholders and show costs as ratios.
